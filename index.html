@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cactus Restaurant — Victoria Island, Lagos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5EFE0;
+  --sand: #E8D9B8;
+  --terracotta: #C4622D;
+  --deep: #1A1410;
+  --gold: #B8945F;
+  --muted: #8B7D6B;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--deep); font-family: 'Jost', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.4rem 3rem; transition: background 0.4s, box-shadow 0.4s;
+}
+nav.scrolled { background: rgba(245,239,224,0.96); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--sand); }
+.nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); text-decoration: none; transition: color 0.3s; }
+nav.scrolled .nav-logo { color: var(--deep); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: rgba(245,239,224,0.85); transition: color 0.3s; }
+nav.scrolled .nav-links a { color: var(--muted); }
+.nav-links a:hover { color: var(--terracotta); }
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+.nav-cta { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.55rem 1.2rem; border: 1px solid rgba(245,239,224,0.6); color: var(--cream); text-decoration: none; transition: all 0.3s; white-space: nowrap; }
+nav.scrolled .nav-cta { border-color: var(--terracotta); color: var(--terracotta); }
+.nav-cta:hover { background: var(--terracotta); border-color: var(--terracotta); color: var(--cream); }
+.cart-btn { position: relative; background: none; border: none; cursor: pointer; color: var(--cream); font-size: 1.3rem; transition: color 0.3s; padding: 0.2rem; }
+nav.scrolled .cart-btn { color: var(--deep); }
+.cart-btn:hover { color: var(--terracotta); }
+.cart-count { position: absolute; top: -6px; right: -8px; background: var(--terracotta); color: #fff; border-radius: 50%; width: 18px; height: 18px; font-size: 0.6rem; font-family: 'Jost', sans-serif; font-weight: 500; display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0); transition: all 0.3s; }
+.cart-count.visible { opacity: 1; transform: scale(1); }
+.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+.hamburger span { display: block; width: 24px; height: 1.5px; background: var(--cream); transition: all 0.3s; }
+nav.scrolled .hamburger span { background: var(--deep); }
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* MOBILE MENU */
+.mobile-menu { display: none; position: fixed; inset: 0; background: var(--deep); z-index: 190; flex-direction: column; justify-content: center; align-items: center; gap: 2.5rem; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--cream); text-decoration: none; letter-spacing: 0.05em; transition: color 0.3s; }
+.mobile-menu a:hover { color: var(--terracotta); }
+.mobile-contact { margin-top: 1rem; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+.mobile-contact a { font-family: 'Jost', sans-serif; font-size: 0.85rem; color: rgba(245,239,224,0.5); letter-spacing: 0.1em; text-decoration: none; }
+.mobile-contact a:hover { color: var(--gold); }
+
+/* HERO */
+.hero { position: relative; height: 100vh; min-height: 600px; display: flex; align-items: flex-end; padding: 6rem 3rem; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(26,20,16,0.4) 0%, rgba(26,20,16,0.72) 100%), url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80') center/cover no-repeat; transform: scale(1.04); animation: heroZoom 12s ease-out forwards; }
+@keyframes heroZoom { to { transform: scale(1); } }
+.hero-badge { position: absolute; top: 50%; right: 3rem; transform: translateY(-50%); width: 120px; height: 120px; border-radius: 50%; border: 1px solid rgba(245,239,224,0.3); display: flex; align-items: center; justify-content: center; text-align: center; }
+.hero-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: rotateSvg 22s linear infinite; }
+.hero-badge-text { font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,239,224,0.7); line-height: 1.6; }
+@keyframes rotateSvg { to { transform: rotate(360deg); } }
+.hero-content { position: relative; z-index: 2; max-width: 700px; animation: fadeUp 1.2s 0.3s both; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+.hero-eyebrow { font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 1rem; }
+.hero-eyebrow::before { content:''; display:block; width:40px; height:1px; background:var(--gold); }
+.hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.2rem, 7vw, 6.5rem); font-weight: 300; line-height: 0.95; color: var(--cream); margin-bottom: 1.8rem; }
+.hero h1 em { font-style: italic; color: var(--sand); }
+.hero-meta { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+.hero-open { display: flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; color: rgba(245,239,224,0.75); }
+.dot-green { width:7px; height:7px; border-radius:50%; background:#6FCF87; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.6;transform:scale(1.3);} }
+.hero-price { font-size: 0.72rem; color: var(--gold); }
+.scroll-hint { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:0.5rem; color:rgba(245,239,224,0.4); font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; z-index:2; }
+.scroll-line { width:1px; height:50px; background:linear-gradient(to bottom, rgba(245,239,224,0.4), transparent); animation:scrollLine 2s ease-in-out infinite; }
+@keyframes scrollLine { 0%{transform:scaleY(0);transform-origin:top;} 50%{transform:scaleY(1);transform-origin:top;} 51%{transform:scaleY(1);transform-origin:bottom;} 100%{transform:scaleY(0);transform-origin:bottom;} }
+
+/* STRIP */
+.strip { background:var(--terracotta); padding:1.1rem 2rem; display:flex; justify-content:center; gap:3rem; flex-wrap:wrap; }
+.strip-item { display:flex; align-items:center; gap:0.6rem; font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(245,239,224,0.9); }
+
+/* ABOUT */
+.about { display:grid; grid-template-columns:1fr 1fr; min-height:70vh; }
+.about-image { position:relative; overflow:hidden; }
+.about-image img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.8s; }
+.about-image:hover img { transform:scale(1.04); }
+.about-image-overlay { position:absolute; bottom:2rem; right:0; background:var(--cream); padding:1.5rem 2rem; }
+.about-image-overlay p { font-family:'Cormorant Garamond',serif; font-size:2.8rem; font-weight:300; line-height:1; color:var(--terracotta); }
+.about-image-overlay span { font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); display:block; margin-top:0.3rem; }
+.about-text { padding:5rem 4rem; display:flex; flex-direction:column; justify-content:center; }
+.section-label { font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--terracotta); margin-bottom:1.5rem; display:flex; align-items:center; gap:0.8rem; }
+.section-label::after { content:''; display:block; max-width:40px; height:1px; background:var(--terracotta); }
+.about-text h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,3.5vw,3rem); font-weight:300; line-height:1.15; margin-bottom:1.6rem; }
+.about-text p { font-size:0.9rem; line-height:1.85; color:var(--muted); margin-bottom:1rem; max-width:480px; }
+.about-cta { display:inline-flex; align-items:center; gap:0.8rem; margin-top:1.5rem; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--deep); text-decoration:none; border-bottom:1px solid var(--deep); padding-bottom:0.2rem; transition:all 0.3s; }
+.about-cta:hover { color:var(--terracotta); border-color:var(--terracotta); }
+.about-cta::after { content:'→'; }
+
+/* MENU */
+.menu-section { background:var(--deep); padding:6rem 2rem; position:relative; overflow:hidden; }
+.menu-section::before { content:'MENU'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-family:'Cormorant Garamond',serif; font-size:18vw; font-weight:300; color:rgba(255,255,255,0.02); pointer-events:none; white-space:nowrap; }
+.menu-header { text-align:center; margin-bottom:3rem; position:relative; z-index:1; }
+.menu-header .section-label { justify-content:center; color:var(--gold); }
+.menu-header .section-label::before { content:''; display:block; width:40px; height:1px; background:var(--gold); }
+.menu-header .section-label::after { background:var(--gold); }
+.menu-header h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,4vw,3.5rem); font-weight:300; color:var(--cream); margin-top:0.8rem; }
+.menu-tabs { display:flex; justify-content:center; gap:0.5rem; margin-bottom:2.5rem; position:relative; z-index:1; flex-wrap:wrap; padding:0 1rem; }
+.menu-tab { font-size:0.62rem; letter-spacing:0.15em; text-transform:uppercase; padding:0.5rem 1rem; cursor:pointer; color:rgba(245,239,224,0.4); border:1px solid rgba(255,255,255,0.08); transition:all 0.3s; background:none; font-family:'Jost',sans-serif; }
+.menu-tab:hover, .menu-tab.active { color:var(--gold); border-color:var(--gold); background:rgba(184,148,95,0.08); }
+.menu-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1px; background:rgba(255,255,255,0.04); position:relative; z-index:1; max-width:1200px; margin:0 auto; }
+.menu-card { background:var(--deep); padding:1.8rem 2rem; border:1px solid rgba(255,255,255,0.05); display:none; flex-direction:column; gap:0.5rem; transition:background 0.3s; }
+.menu-card.active { display:flex; }
+.menu-card:hover { background:rgba(255,255,255,0.03); }
+.menu-card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:0.8rem; }
+.menu-card-name { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:400; color:var(--cream); line-height:1.2; }
+.menu-card-price { font-size:0.78rem; color:var(--gold); white-space:nowrap; margin-top:0.15rem; }
+.menu-card-desc { font-size:0.8rem; color:rgba(245,239,224,0.4); line-height:1.7; flex:1; }
+.menu-card-footer { display:flex; align-items:center; justify-content:space-between; margin-top:0.8rem; gap:0.5rem; }
+.menu-card-tag { font-size:0.55rem; letter-spacing:0.15em; text-transform:uppercase; padding:0.2rem 0.5rem; border:1px solid rgba(184,148,95,0.3); color:var(--gold); white-space:nowrap; }
+.add-to-cart { background:none; border:1px solid rgba(184,148,95,0.4); color:var(--gold); font-family:'Jost',sans-serif; font-size:0.62rem; letter-spacing:0.15em; text-transform:uppercase; padding:0.4rem 0.9rem; cursor:pointer; transition:all 0.3s; white-space:nowrap; }
+.add-to-cart:hover, .add-to-cart.added { background:var(--terracotta); border-color:var(--terracotta); color:#fff; }
+
+/* CART */
+.cart-overlay { position:fixed; inset:0; background:rgba(26,20,16,0.6); z-index:300; opacity:0; pointer-events:none; transition:opacity 0.3s; }
+.cart-overlay.open { opacity:1; pointer-events:all; }
+.cart-sidebar { position:fixed; top:0; right:0; bottom:0; width:420px; max-width:100vw; background:var(--cream); z-index:301; transform:translateX(100%); transition:transform 0.4s cubic-bezier(0.4,0,0.2,1); display:flex; flex-direction:column; }
+.cart-sidebar.open { transform:translateX(0); }
+.cart-header { padding:1.8rem 2rem; border-bottom:1px solid var(--sand); display:flex; justify-content:space-between; align-items:center; flex-shrink:0; }
+.cart-header h3 { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:300; }
+.cart-close { background:none; border:none; cursor:pointer; font-size:1.5rem; color:var(--muted); transition:color 0.3s; line-height:1; }
+.cart-close:hover { color:var(--terracotta); }
+.cart-body { flex:1; overflow-y:auto; padding:1.5rem 2rem; }
+.cart-empty { text-align:center; padding:3rem 0; }
+.cart-empty p { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:300; color:var(--muted); margin-bottom:0.5rem; }
+.cart-empty span { font-size:0.78rem; color:rgba(139,125,107,0.5); }
+.cart-item { padding:1rem 0; border-bottom:1px solid var(--sand); }
+.cart-item-name { font-family:'Cormorant Garamond',serif; font-size:1.05rem; color:var(--deep); margin-bottom:0.3rem; }
+.cart-item-price { font-size:0.78rem; color:var(--muted); margin-bottom:0.6rem; }
+.cart-item-controls { display:flex; align-items:center; gap:0.5rem; }
+.qty-btn { width:28px; height:28px; border:1px solid var(--sand); background:none; cursor:pointer; font-size:1.1rem; color:var(--deep); display:flex; align-items:center; justify-content:center; transition:all 0.2s; line-height:1; }
+.qty-btn:hover { background:var(--terracotta); border-color:var(--terracotta); color:#fff; }
+.qty-val { font-size:0.88rem; min-width:28px; text-align:center; }
+.cart-item-remove { background:none; border:none; cursor:pointer; color:rgba(139,125,107,0.4); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; margin-left:auto; transition:color 0.2s; }
+.cart-item-remove:hover { color:var(--terracotta); }
+.cart-item-line-total { font-size:0.82rem; color:var(--terracotta); margin-left:auto; font-weight:400; }
+.cart-footer { padding:1.5rem 2rem; border-top:1px solid var(--sand); flex-shrink:0; }
+.cart-row { display:flex; justify-content:space-between; margin-bottom:0.5rem; font-size:0.8rem; color:var(--muted); }
+.cart-total-row { display:flex; justify-content:space-between; margin-bottom:1.5rem; margin-top:0.8rem; padding-top:0.8rem; border-top:1px solid var(--sand); }
+.cart-total-row span:first-child { font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; align-self:center; }
+.cart-total-row span:last-child { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:400; color:var(--terracotta); }
+.checkout-btn { width:100%; padding:1rem; background:var(--terracotta); color:var(--cream); border:none; cursor:pointer; font-family:'Jost',sans-serif; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; transition:background 0.3s; }
+.checkout-btn:hover { background:var(--deep); }
+.cart-note { font-size:0.62rem; color:rgba(139,125,107,0.5); text-align:center; margin-top:0.8rem; }
+
+/* ORDER MODAL */
+.modal-overlay { position:fixed; inset:0; background:rgba(26,20,16,0.75); z-index:400; display:none; align-items:center; justify-content:center; padding:2rem; }
+.modal-overlay.open { display:flex; }
+.modal { background:var(--cream); max-width:460px; width:100%; padding:3rem 2.5rem; text-align:center; }
+.modal-icon { font-size:3rem; margin-bottom:1rem; }
+.modal h3 { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:300; margin-bottom:0.8rem; }
+.modal p { font-size:0.85rem; color:var(--muted); line-height:1.8; margin-bottom:1.8rem; }
+.modal strong { color:var(--terracotta); }
+.modal-btn { padding:0.8rem 2rem; background:var(--terracotta); color:var(--cream); border:none; cursor:pointer; font-family:'Jost',sans-serif; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; transition:background 0.3s; }
+.modal-btn:hover { background:var(--deep); }
+
+/* GALLERY */
+.gallery { display:grid; grid-template-columns:2fr 1fr 1fr; grid-template-rows:320px 320px; gap:3px; }
+.gallery-item { overflow:hidden; position:relative; }
+.gallery-item:first-child { grid-row:1/3; }
+.gallery-item img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.7s; filter:brightness(0.9); }
+.gallery-item:hover img { transform:scale(1.06); filter:brightness(1); }
+
+/* INFO */
+.info { display:grid; grid-template-columns:1fr 1fr; }
+.info-map { min-height:450px; }
+.info-map iframe { width:100%; height:100%; border:none; display:block; }
+.info-text { padding:4rem 3.5rem; background:var(--deep); color:var(--cream); }
+.info-text .section-label { color:var(--gold); }
+.info-text .section-label::after { background:var(--gold); }
+.info-text h2 { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:300; margin-bottom:2rem; }
+.info-list { list-style:none; }
+.info-list li { padding:1rem 0; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; gap:1.2rem; align-items:flex-start; }
+.info-list li:last-child { border-bottom:none; }
+.info-icon { font-size:1rem; min-width:20px; color:var(--gold); margin-top:0.15rem; }
+.info-label { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(245,239,224,0.35); display:block; margin-bottom:0.25rem; }
+.info-value { font-size:0.88rem; color:rgba(245,239,224,0.82); line-height:1.7; }
+.info-value a { color:rgba(245,239,224,0.82); text-decoration:none; transition:color 0.3s; }
+.info-value a:hover { color:var(--gold); text-decoration:underline; }
+
+/* RESERVATION */
+.reservation { background:var(--terracotta); padding:6rem 2rem; text-align:center; position:relative; overflow:hidden; }
+.reservation::before { content:''; position:absolute; top:-50%; left:-10%; width:500px; height:500px; border-radius:50%; border:1px solid rgba(245,239,224,0.1); pointer-events:none; }
+.reservation::after { content:''; position:absolute; bottom:-40%; right:-5%; width:400px; height:400px; border-radius:50%; border:1px solid rgba(245,239,224,0.1); pointer-events:none; }
+.reservation h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,5vw,3.8rem); font-weight:300; color:var(--cream); margin-bottom:0.8rem; position:relative; z-index:1; }
+.reservation p { font-size:0.88rem; color:rgba(245,239,224,0.75); margin-bottom:2.2rem; position:relative; z-index:1; }
+.reservation-buttons { display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; position:relative; z-index:1; }
+.btn-primary { display:inline-flex; align-items:center; gap:0.6rem; padding:0.9rem 2rem; background:var(--cream); color:var(--terracotta); font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; text-decoration:none; font-family:'Jost',sans-serif; font-weight:500; transition:all 0.3s; }
+.btn-primary:hover { background:var(--deep); color:var(--cream); }
+.btn-outline { display:inline-flex; align-items:center; gap:0.6rem; padding:0.9rem 2rem; border:1px solid rgba(245,239,224,0.5); color:var(--cream); font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; text-decoration:none; font-family:'Jost',sans-serif; transition:all 0.3s; }
+.btn-outline:hover { background:rgba(245,239,224,0.12); border-color:var(--cream); }
+
+/* FOOTER */
+footer { background:var(--deep); padding:4rem 3rem; display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:3rem; border-top:1px solid rgba(255,255,255,0.04); }
+.footer-brand .logo { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:600; color:var(--cream); letter-spacing:0.12em; text-transform:uppercase; display:block; margin-bottom:0.8rem; }
+.footer-brand p { font-size:0.78rem; color:rgba(245,239,224,0.3); line-height:1.7; max-width:220px; }
+.footer-col h4 { font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); margin-bottom:1.2rem; }
+.footer-col ul { list-style:none; }
+.footer-col ul li { font-size:0.8rem; color:rgba(245,239,224,0.45); margin-bottom:0.5rem; line-height:1.6; }
+.footer-col ul li a { color:rgba(245,239,224,0.45); text-decoration:none; transition:color 0.3s; }
+.footer-col ul li a:hover { color:var(--cream); }
+.footer-bottom { background:var(--deep); padding:1.4rem 3rem; border-top:1px solid rgba(255,255,255,0.04); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; }
+.footer-bottom p { font-size:0.65rem; color:rgba(245,239,224,0.2); }
+
+/* TOAST */
+.toast { position:fixed; bottom:2rem; left:50%; transform:translateX(-50%) translateY(80px); background:var(--deep); color:var(--cream); padding:0.8rem 1.8rem; font-size:0.75rem; letter-spacing:0.1em; z-index:500; transition:transform 0.4s cubic-bezier(0.4,0,0.2,1); white-space:nowrap; border-left:3px solid var(--terracotta); }
+.toast.show { transform:translateX(-50%) translateY(0); }
+
+/* MOBILE */
+@media (max-width:900px) {
+  nav { padding:1.2rem 1.5rem; }
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  .hero { padding:4rem 1.5rem 5rem; }
+  .hero-badge { display:none; }
+  .about { grid-template-columns:1fr; }
+  .about-image { height:60vw; min-height:250px; }
+  .about-text { padding:3rem 1.5rem; }
+  .about-text p { max-width:100%; }
+  .gallery { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+  .gallery-item:first-child { grid-row:auto; grid-column:1/3; height:260px; }
+  .gallery-item { height:190px; }
+  .info { grid-template-columns:1fr; }
+  .info-map { min-height:260px; }
+  .info-text { padding:2.5rem 1.5rem; }
+  footer { grid-template-columns:1fr; gap:2rem; padding:3rem 1.5rem; }
+  .footer-bottom { padding:1.2rem 1.5rem; flex-direction:column; align-items:flex-start; }
+  .strip { padding:1rem 1rem; gap:1.2rem; }
+  .reservation { padding:4rem 1.5rem; }
+  .menu-section { padding:4rem 1rem; }
+  .cart-sidebar { width:100vw; }
+}
+@media (max-width:600px) {
+  .menu-grid { grid-template-columns:1fr; }
+  .gallery { grid-template-columns:1fr; }
+  .gallery-item:first-child { grid-column:auto; height:240px; }
+  .gallery-item { height:200px; }
+  .modal { padding:2rem 1.2rem; }
+  .strip-item { font-size:0.6rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMob()">Our Story</a>
+  <a href="#menu" onclick="closeMob()">Menu</a>
+  <a href="#gallery" onclick="closeMob()">Gallery</a>
+  <a href="#visit" onclick="closeMob()">Visit</a>
+  <div class="mobile-contact">
+    <a href="tel:+2348027777666">📞 0802 777 7666</a>
+    <a href="mailto:cactus.lagos@hotmail.com">✉ cactus.lagos@hotmail.com</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Cactus</a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="toggleCart()" aria-label="Open cart">
+      🛒<span class="cart-count" id="cartCount">0</span>
+    </button>
+    <a href="tel:+2348027777666" class="nav-cta">Reserve</a>
+    <button class="hamburger" id="ham" onclick="toggleMob()" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">
+    <svg viewBox="0 0 120 120">
+      <path id="tc" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0" fill="none"/>
+      <text font-size="10" fill="rgba(245,239,224,0.6)" letter-spacing="3" font-family="Jost,sans-serif">
+        <textPath href="#tc">VICTORIA ISLAND · LAGOS · NIGERIA ·</textPath>
+      </text>
+    </svg>
+    <div class="hero-badge-text">Fine<br>Dining</div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Fine Dining Experience</p>
+    <h1>Cactus<br><em>Restaurant</em></h1>
+    <div class="hero-meta">
+      <div class="hero-open"><span class="dot-green"></span>Open Now</div>
+      <div class="hero-price">£££ · Premium Dining</div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>Discover</div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item">🍽 Dine-In</div>
+  <div class="strip-item">🌿 Outdoor Seating</div>
+  <div class="strip-item">📦 In-Store Pickup</div>
+  <div class="strip-item">📍 Victoria Island</div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-image">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900&q=80" alt="Interior" loading="lazy">
+    <div class="about-image-overlay"><p>VI</p><span>Victoria Island, Lagos</span></div>
+  </div>
+  <div class="about-text">
+    <p class="section-label">Our Philosophy</p>
+    <h2>Where Every Meal<br>Becomes a Memory</h2>
+    <p>Nestled in the heart of Victoria Island, Cactus Restaurant brings together bold flavours, artful presentation, and warm Nigerian hospitality. We believe fine dining should be both extraordinary and welcoming.</p>
+    <p>Our kitchen celebrates the finest seasonal ingredients, crafting dishes that honour culinary tradition while embracing modern technique. From intimate dinners to vibrant gatherings, every table tells a story.</p>
+    <a href="#visit" class="about-cta">Make a Reservation</a>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <p class="section-label">Curated Selection</p>
+    <h2>Our Menu</h2>
+  </div>
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="switchTab(this,'starters')">Starters</button>
+    <button class="menu-tab" onclick="switchTab(this,'soups')">Soups &amp; Salads</button>
+    <button class="menu-tab" onclick="switchTab(this,'mains')">Mains</button>
+    <button class="menu-tab" onclick="switchTab(this,'sides')">Sides</button>
+    <button class="menu-tab" onclick="switchTab(this,'desserts')">Desserts</button>
+    <button class="menu-tab" onclick="switchTab(this,'cocktails')">Cocktails</button>
+    <button class="menu-tab" onclick="switchTab(this,'wines')">Wines</button>
+    <button class="menu-tab" onclick="switchTab(this,'nonalc')">Non-Alcoholic</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery">
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80" alt="Dish" loading="lazy"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&q=80" alt="Ambiance" loading="lazy"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?w=600&q=80" alt="Plating" loading="lazy"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1432139509613-5c4255815697?w=600&q=80" alt="Outdoor" loading="lazy"></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600&q=80" alt="Dessert" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="info" id="visit">
+  <div class="info-map">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.72!2d3.4120!3d6.4321!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103bf52!2sOzumba+Mbadiwe+Ave%2C+Victoria+Island%2C+Lagos!5e0!3m2!1sen!2sng!4v1700000000000" width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy" title="Map to Cactus Restaurant"></iframe>
+  </div>
+  <div class="info-text">
+    <p class="section-label">Find Us</p>
+    <h2>Visit<br>Cactus</h2>
+    <ul class="info-list">
+      <li>
+        <span class="info-icon">📍</span>
+        <div><span class="info-label">Address</span><span class="info-value">20-24 Ozumba Mbadiwe<br>Victoria Island, Lagos, Nigeria 10100</span></div>
+      </li>
+      <li>
+        <span class="info-icon">📞</span>
+        <div><span class="info-label">Phone</span><span class="info-value"><a href="tel:+2348027777666">0802 777 7666</a></span></div>
+      </li>
+      <li>
+        <span class="info-icon">✉️</span>
+        <div><span class="info-label">Email</span><span class="info-value"><a href="mailto:cactus.lagos@hotmail.com">cactus.lagos@hotmail.com</a></span></div>
+      </li>
+      <li>
+        <span class="info-icon">🌐</span>
+        <div><span class="info-label">Website</span><span class="info-value"><a href="https://360human.com.ng" target="_blank" rel="noopener">360human.com.ng</a></span></div>
+      </li>
+      <li>
+        <span class="info-icon">🕐</span>
+        <div><span class="info-label">Opening Hours</span><span class="info-value">Mon–Fri: 12:00 – 22:30<br>Sat–Sun: 11:00 – 23:00</span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation">
+  <h2>Reserve Your Table</h2>
+  <p>Join us for an unforgettable dining experience on Victoria Island</p>
+  <div class="reservation-buttons">
+    <a href="tel:+2348027777666" class="btn-primary">📞 Call to Reserve</a>
+    <a href="mailto:cactus.lagos@hotmail.com" class="btn-outline">✉ Email Us</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="logo">Cactus</span>
+    <p>Premium dining on Victoria Island, Lagos. Where bold flavours meet Nigerian warmth.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Navigate</h4>
+    <ul>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#visit">Location</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <ul>
+      <li><a href="tel:+2348027777666">0802 777 7666</a></li>
+      <li><a href="mailto:cactus.lagos@hotmail.com">cactus.lagos@hotmail.com</a></li>
+      <li>Dine-In · Pickup · Events</li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2025 Cactus Restaurant, Lagos. All rights reserved.</p>
+  <p>20-24 Ozumba Mbadiwe, Victoria Island</p>
+</div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Your Order</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty"><p>Your cart is empty</p><span>Add dishes from our menu above</span></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-row"><span>Subtotal</span><span id="cartSub">₦0</span></div>
+    <div class="cart-row"><span>Service (10%)</span><span id="cartSvc">₦0</span></div>
+    <div class="cart-total-row"><span>Total</span><span id="cartTot">₦0</span></div>
+    <button class="checkout-btn" onclick="placeOrder()">Place Order →</button>
+    <p class="cart-note">We'll call or email you to confirm your order</p>
+  </div>
+</aside>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <div class="modal-icon">🎉</div>
+    <h3>Order Received!</h3>
+    <p>Thank you! Our team will contact you shortly at <strong>0802 777 7666</strong> or <strong>cactus.lagos@hotmail.com</strong> to confirm your order and reservation.</p>
+    <button class="modal-btn" onclick="closeModal()">Continue Browsing</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── MENU DATA ── */
+const MENU = [
+  // STARTERS
+  {cat:'starters',name:'Pepper Soup Broth',price:4500,desc:'Aromatic West African broth with freshwater fish, uziza leaves, and hand-ground spices.',tag:"Chef's Pick"},
+  {cat:'starters',name:'Grilled Tiger Prawns',price:7200,desc:'Atlantic prawns with chilli butter, fresh herbs, and charred lemon oil.'},
+  {cat:'starters',name:'Suya Beef Carpaccio',price:5800,desc:'Wafer-thin beef with suya spice crust, shaved onions, and tangy tamarind dressing.'},
+  {cat:'starters',name:'Crispy Calamari',price:5200,desc:'Lightly battered squid rings with spiced aioli and piri-piri dipping sauce.'},
+  {cat:'starters',name:'Smoked Salmon Blini',price:6500,desc:'House-smoked Atlantic salmon on warm blinis with crème fraîche and dill oil.'},
+  {cat:'starters',name:'Chicken Suya Skewers',price:4800,desc:'Suya-marinated chicken thighs grilled over open flame, with groundnut sauce.'},
+  {cat:'starters',name:'Spiced Beef Samosas',price:3800,desc:'Flaky pastry parcels filled with spiced minced beef, onions, and green chilli.'},
+  {cat:'starters',name:'Blue Crab Cakes',price:7800,desc:'Blue crab cakes with mango salsa, micro herbs, and coconut lime drizzle.'},
+  {cat:'starters',name:'Burrata & Heritage Tomato',price:5600,desc:'Creamy burrata, heirloom tomatoes, basil oil, and flaked sea salt.',tag:'Vegetarian'},
+  {cat:'starters',name:'Oysters (6 pieces)',price:9000,desc:'Fresh Atlantic oysters with shallot vinaigrette and Tabasco mignonette.',tag:'Fresh Daily'},
+  // SOUPS & SALADS
+  {cat:'soups',name:'Ofe Akwu (Palm Nut Soup)',price:4200,desc:'Velvety palm nut soup with assorted meats, ukpaka, and traditional spices.',tag:'Nigerian Classic'},
+  {cat:'soups',name:'Banga Soup',price:4500,desc:'Niger Delta palm fruit soup with periwinkle, dried catfish, and spice blend.'},
+  {cat:'soups',name:'French Onion Soup',price:3800,desc:'Caramelised onion broth topped with a gruyère crouton, baked golden.'},
+  {cat:'soups',name:'Lobster Bisque',price:6200,desc:'Velvety Atlantic lobster bisque with cream, cognac, and chive oil.'},
+  {cat:'soups',name:'Garden Salad',price:3200,desc:'Seasonal leaves, heirloom tomatoes, cucumber ribbons, and house vinaigrette.',tag:'Vegetarian'},
+  {cat:'soups',name:'Caesar Salad',price:4200,desc:'Crisp romaine, parmesan, house-made anchovy dressing, and brioche croutons.'},
+  {cat:'soups',name:'Warm Goat Cheese Salad',price:4800,desc:'Baked goat cheese on rocket with walnuts, fig jam, and balsamic.'},
+  {cat:'soups',name:'Prawn & Avocado Salad',price:5500,desc:'King prawns, avocado, mixed leaves, cherry tomatoes, and citrus dressing.'},
+  // MAINS
+  {cat:'mains',name:'Jollof Sea Bass',price:12500,desc:'Pan-roasted sea bass on smoky jollof reduction, crispy plantain, and garden greens.',tag:'Signature'},
+  {cat:'mains',name:'Cactus Prime Ribeye',price:18000,desc:'300g dry-aged ribeye with herb butter, roasted bone marrow, and truffle mash.',tag:'Premium Cut'},
+  {cat:'mains',name:'Egusi & Lobster',price:22000,desc:'Atlantic lobster tail in rich egusi sauce with eba crisps and smoked palm oil.',tag:"Chef's Pick"},
+  {cat:'mains',name:'Roasted Free-Range Chicken',price:9500,desc:'Free-range chicken with suya spices, roasted cassava, and piri-piri jus.'},
+  {cat:'mains',name:'Oha Soup & Pounded Yam',price:8500,desc:'Silky oha leaf soup with assorted meat, stockfish, and hand-pounded yam.',tag:'Nigerian Classic'},
+  {cat:'mains',name:'Slow-Roasted Lamb Shoulder',price:16500,desc:'12-hour lamb with mint gremolata, pomegranate jus, and couscous.'},
+  {cat:'mains',name:'Jerk Pork Belly',price:13500,desc:'Caribbean-spiced pork belly, apple slaw, scotch bonnet glaze, fried plantain.'},
+  {cat:'mains',name:'Seafood Okra Stew',price:14000,desc:'Prawns, crab claws, and squid in velvety okra with tomatoes and peppers.',tag:'Signature'},
+  {cat:'mains',name:'Vegetable Wellington',price:9800,desc:'Golden pastry with roasted root vegetables, mushroom duxelles, and spinach.',tag:'Vegetarian'},
+  {cat:'mains',name:'Duck Confit',price:15800,desc:'Crispy duck leg on lentils with orange reduction and micro herbs.'},
+  {cat:'mains',name:'Grilled Whole Snapper',price:17000,desc:'Wood-fired red snapper with garlic butter, herbs, and charred lemon.',tag:'Fresh Daily'},
+  {cat:'mains',name:'Afang Soup & Eba',price:8000,desc:'Traditional Efik wild vegetable soup with periwinkle, stockfish, and golden eba.',tag:'Nigerian Classic'},
+  {cat:'mains',name:'Grilled Swordfish Steak',price:14500,desc:'Thick-cut swordfish with chimichurri, roasted pepper salsa, and herb oil.'},
+  // SIDES
+  {cat:'sides',name:'Jollof Rice',price:2500,desc:'Smoky party-style jollof rice cooked over open firewood.'},
+  {cat:'sides',name:'Fried Plantain (Dodo)',price:1800,desc:'Sweet ripe plantain slices fried golden — a Lagos staple.'},
+  {cat:'sides',name:'Pounded Yam',price:2200,desc:'Smooth, silky hand-pounded yam — the perfect pairing for any Nigerian soup.'},
+  {cat:'sides',name:'Garlic & Herb Fries',price:2000,desc:'Crispy shoestring fries tossed with garlic, rosemary, and parmesan.'},
+  {cat:'sides',name:'Truffle Mashed Potato',price:2400,desc:'Butter and cream whipped potato with black truffle oil and chives.'},
+  {cat:'sides',name:'Steamed Basmati Rice',price:1600,desc:'Fragrant basmati rice lightly seasoned with bay leaf and butter.'},
+  {cat:'sides',name:'Roasted Seasonal Vegetables',price:2200,desc:'Seasonal vegetables roasted with olive oil and herbs.',tag:'Vegan'},
+  {cat:'sides',name:'Creamy Coleslaw',price:1400,desc:'Homemade coleslaw with carrots, cabbage, and a hint of mustard.'},
+  // DESSERTS
+  {cat:'desserts',name:'Coconut Panna Cotta',price:3800,desc:'Silky coconut cream with passion fruit coulis and toasted coconut shavings.'},
+  {cat:'desserts',name:'Puff Puff Beignets',price:2900,desc:'Golden fried dough pearls with chocolate dipping sauce and vanilla ice cream.',tag:'Nigerian Classic'},
+  {cat:'desserts',name:'Dark Chocolate Fondant',price:4200,desc:'Warm chocolate with a molten chilli-spiced centre and salted caramel.'},
+  {cat:'desserts',name:'Chin Chin Ice Cream',price:3200,desc:'Vanilla bean ice cream layered with crushed chin chin and local honey.'},
+  {cat:'desserts',name:'Mango Sorbet',price:2600,desc:'Three scoops of Alphonso mango sorbet with passion fruit coulis.',tag:'Vegan'},
+  {cat:'desserts',name:'Classic Crème Brûlée',price:3600,desc:'Vanilla-infused custard with a perfectly caramelised sugar crust.'},
+  {cat:'desserts',name:'Banana Foster',price:3400,desc:'Pan-flambéed banana with rum caramel, brown sugar, and vanilla ice cream.'},
+  {cat:'desserts',name:'Artisan Cheese Board',price:6500,desc:'Three artisan cheeses with crackers, fig jam, and honeycomb.'},
+  {cat:'desserts',name:'Nigerian Pineapple Cake',price:3000,desc:'Moist pineapple sponge with coconut frosting and crushed cashews.'},
+  // COCKTAILS
+  {cat:'cocktails',name:'Zobo Spritz',price:2800,desc:'House-brewed hibiscus, prosecco, fresh ginger, and citrus zest.',tag:'Signature'},
+  {cat:'cocktails',name:'Palm Wine Sour',price:3200,desc:'Artisan palm wine, lime, egg white foam, and aromatic bitters.'},
+  {cat:'cocktails',name:'Lagos Mule',price:3500,desc:'Premium vodka, homemade ginger beer, cucumber, and fresh lime juice.'},
+  {cat:'cocktails',name:'Suya Old Fashioned',price:4200,desc:'Bourbon infused with suya spices, orange bitters, and a smoked sugar cube.'},
+  {cat:'cocktails',name:'Coconut Caipirinha',price:3800,desc:'Cachaça shaken with coconut milk, lime, and palm sugar syrup.'},
+  {cat:'cocktails',name:'Mango Margarita',price:3600,desc:'Tequila, triple sec, fresh mango purée, and a tajin-salt rim.'},
+  {cat:'cocktails',name:'Lekki Negroni',price:4000,desc:'Gin, Campari, sweet vermouth with a twist of Nigerian bitter orange.'},
+  {cat:'cocktails',name:'Watermelon Daiquiri',price:3200,desc:'White rum, fresh watermelon, lime, and a basil garnish.'},
+  // WINES
+  {cat:'wines',name:'Whispering Angel Rosé',price:28000,desc:'Provence, France. Pale salmon with notes of fresh red fruit and white flowers.',tag:'Popular'},
+  {cat:'wines',name:'Cloudy Bay Sauvignon Blanc',price:22000,desc:'Marlborough, NZ. Crisp citrus, tropical fruit, and herbaceous finish.'},
+  {cat:'wines',name:'Château Margaux 2015',price:95000,desc:'Médoc, France. Iconic Bordeaux — rich, complex, and extraordinarily elegant.',tag:'Premium'},
+  {cat:'wines',name:'Barolo Brunate 2018',price:48000,desc:'Piedmont, Italy. Full-bodied with cherry, leather, and earthy tannins.'},
+  {cat:'wines',name:'Chablis Premier Cru',price:26000,desc:'Burgundy, France. Mineral-driven white with oyster shell notes.'},
+  {cat:'wines',name:'Malbec Reserva',price:18000,desc:'Mendoza, Argentina. Plum, blackberry, and chocolate with a velvety finish.'},
+  {cat:'wines',name:'House Red (Glass)',price:4500,desc:"Our chef's selected Bordeaux blend. Ask your server for today's choice."},
+  {cat:'wines',name:'House White (Glass)',price:4000,desc:'Crisp and refreshing. Changes weekly — always a crowd-pleaser.'},
+  // NON-ALCOHOLIC
+  {cat:'nonalc',name:'Virgin Zobo',price:1800,desc:'Chilled hibiscus flower drink with ginger, cloves, and fresh citrus.'},
+  {cat:'nonalc',name:'Chapman',price:2000,desc:'Classic Nigerian party drink — Fanta, Sprite, bitters, cucumber, and cherries.'},
+  {cat:'nonalc',name:'Fresh Juice Selection',price:1800,desc:'Freshly pressed orange, pineapple, watermelon, or tropical blend.'},
+  {cat:'nonalc',name:'Sparkling Water',price:1000,desc:'San Pellegrino or Perrier, 500ml.'},
+  {cat:'nonalc',name:'Still Water',price:800,desc:'Chilled still water, 500ml.'},
+  {cat:'nonalc',name:'Ginger Lemonade',price:2200,desc:'House-pressed lemon, ginger syrup, and sparkling water over ice.'},
+  {cat:'nonalc',name:'Mango Lassi',price:2000,desc:'Blended Alphonso mango with yoghurt, cardamom, and rose water.'},
+  {cat:'nonalc',name:'Espresso',price:1600,desc:'Double shot from our single-origin Nigerian Arabica beans.'},
+  {cat:'nonalc',name:'Cappuccino',price:2000,desc:'Smooth espresso with velvety steamed milk and a dusting of cocoa.'},
+  {cat:'nonalc',name:'Nigerian Spiced Tea',price:1500,desc:'Black tea brewed with ginger, cloves, and cinnamon. Warm or iced.'},
+];
+
+let cart = [];
+
+/* RENDER MENU */
+function renderMenu(cat) {
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = '';
+  MENU.forEach((item, i) => {
+    const d = document.createElement('div');
+    d.className = 'menu-card' + (item.cat === cat ? ' active' : '');
+    d.dataset.cat = item.cat;
+    const inCart = cart.find(c => c.i === i);
+    d.innerHTML = `
+      <div class="menu-card-top">
+        <div class="menu-card-name">${item.name}</div>
+        <div class="menu-card-price">₦${item.price.toLocaleString()}</div>
+      </div>
+      <div class="menu-card-desc">${item.desc}</div>
+      <div class="menu-card-footer">
+        ${item.tag ? `<span class="menu-card-tag">${item.tag}</span>` : '<span></span>'}
+        <button class="add-to-cart${inCart?' added':''}" onclick="addItem(${i},this)">
+          ${inCart ? '✓ Added' : '+ Add'}
+        </button>
+      </div>`;
+    grid.appendChild(d);
+  });
+}
+renderMenu('starters');
+
+function switchTab(btn, cat) {
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.menu-card').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
+}
+
+/* CART LOGIC */
+function addItem(i, btn) {
+  const item = MENU[i];
+  const ex = cart.find(c => c.i === i);
+  if (ex) { ex.qty++; } else { cart.push({i, name:item.name, price:item.price, qty:1}); }
+  if (btn) { btn.classList.add('added'); btn.textContent = '✓ Added'; }
+  updateCart();
+  showToast(`${item.name} added to order`);
+}
+
+function changeQty(ci, delta) {
+  cart[ci].qty += delta;
+  if (cart[ci].qty <= 0) cart.splice(ci, 1);
+  updateCart();
+  // Refresh add buttons
+  document.querySelectorAll('.add-to-cart').forEach((btn, bi) => {
+    const inCart = cart.find(c => c.i === bi);
+    btn.classList.toggle('added', !!inCart);
+    btn.textContent = inCart ? '✓ Added' : '+ Add';
+  });
+}
+
+function removeItem(ci) {
+  cart.splice(ci, 1);
+  updateCart();
+  document.querySelectorAll('.add-to-cart').forEach((btn, bi) => {
+    const inCart = cart.find(c => c.i === bi);
+    btn.classList.toggle('added', !!inCart);
+    btn.textContent = inCart ? '✓ Added' : '+ Add';
+  });
+}
+
+function updateCart() {
+  const total = cart.reduce((s,c) => s + c.qty, 0);
+  const el = document.getElementById('cartCount');
+  el.textContent = total;
+  el.classList.toggle('visible', total > 0);
+
+  const body = document.getElementById('cartBody');
+  const footer = document.getElementById('cartFooter');
+
+  if (!cart.length) {
+    body.innerHTML = '<div class="cart-empty"><p>Your cart is empty</p><span>Add dishes from our menu above</span></div>';
+    footer.style.display = 'none';
+    return;
+  }
+  footer.style.display = 'block';
+  body.innerHTML = cart.map((c, ci) => `
+    <div class="cart-item">
+      <div class="cart-item-name">${c.name}</div>
+      <div class="cart-item-price">₦${c.price.toLocaleString()} each</div>
+      <div class="cart-item-controls">
+        <button class="qty-btn" onclick="changeQty(${ci},-1)">−</button>
+        <span class="qty-val">${c.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${ci},1)">+</button>
+        <span class="cart-item-line-total">₦${(c.price*c.qty).toLocaleString()}</span>
+        <button class="cart-item-remove" onclick="removeItem(${ci})">Remove</button>
+      </div>
+    </div>`).join('');
+
+  const sub = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const svc = Math.round(sub*0.1);
+  document.getElementById('cartSub').textContent = `₦${sub.toLocaleString()}`;
+  document.getElementById('cartSvc').textContent = `₦${svc.toLocaleString()}`;
+  document.getElementById('cartTot').textContent = `₦${(sub+svc).toLocaleString()}`;
+}
+
+function toggleCart() {
+  const open = document.getElementById('cartSidebar').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
+function placeOrder() {
+  cart = [];
+  updateCart();
+  document.querySelectorAll('.add-to-cart').forEach(btn => { btn.classList.remove('added'); btn.textContent = '+ Add'; });
+  toggleCart();
+  document.getElementById('orderModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('orderModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* TOAST */
+let tt;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(tt); tt = setTimeout(()=>t.classList.remove('show'), 2500);
+}
+
+/* NAV SCROLL */
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
+
+/* MOBILE MENU */
+function toggleMob() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('ham').classList.toggle('open');
+  document.body.style.overflow = document.getElementById('mobileMenu').classList.contains('open') ? 'hidden' : '';
+}
+function closeMob() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('ham').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* SCROLL FADE */
+const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';} }), {threshold:0.08});
+document.querySelectorAll('.about-text, .info-text').forEach(el => { el.style.cssText+='opacity:0;transform:translateY(20px);transition:opacity 0.7s,transform 0.7s;'; obs.observe(el); });
+</script>
+</body>
+</html>
